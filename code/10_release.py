@@ -62,7 +62,7 @@ zmeta = {"title": "Ships Before Steam: The Trade-Wind Highways of the Age of Sai
          "upload_type": "publication", "publication_type": "workingpaper",
          "description": f"<p>{ab}</p><p>Interactive version: <a href=\"{PAGE_URL}\">{PAGE_URL}</a>. Data and code: <a href=\"{REPO}\">{REPO}</a>. Blog post: {{https://blog.tristanhotham.com/2026/10/31/ships-before-steam/}}.</p>"
                         "<p>Data: CLIWOC v2.1 (García-Herrera et al. 2005, Climatic Change 73, 1 to 12), released by the Universidad Complutense de Madrid and KNMI, "
-                        "via the GeoJSON by Francisco Correoso (github.com/kikocorreoso/cliwoc_vis); openly published research data for which no formal licence was found, credited in full. "
+                        "via the GeoJSON by Francisco Correoso (github.com/kikocorreoso/cliwoc_vis); Ricardo García-Herrera (2007), CLIWOC Database 2.1, original IMMA release, PANGAEA, https://doi.org/10.1594/PANGAEA.743343 (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). The conversions used here may have separate terms. "
                         "NCEP/NCAR Reanalysis 1 (public domain). World Bank and IMF Global Shipping Traffic Density (CC BY 4.0). Natural Earth (public domain). "
                         "This study's text, figures and derived data: CC BY 4.0. Code: MIT.</p>",
          "creators": [{"name": "Hotham, Tristan", "affiliation": "Independent researcher", "orcid": "0000-0003-4931-9349"}],

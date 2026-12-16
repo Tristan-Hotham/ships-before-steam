@@ -19,6 +19,4 @@ Text, figures and derived data (data/, release/, reddit/, header.png)
 
 Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/.
 Credit: Tristan Hotham (2026), Ships before steam. The logbook positions and winds derive from CLIWOC v2.1
-(Garcia-Herrera et al. 2005; UCM and KNMI) via the GeoJSON by Francisco Correoso (kikocorreoso/cliwoc_vis): openly published
-research data for which no formal licence was found. Please credit CLIWOC and check its original terms before reusing the
-positions. Today's ship traffic index derives from the World Bank and IMF Global Shipping Traffic Density (CC BY 4.0).
+(Garcia-Herrera et al. 2005; UCM and KNMI) via the GeoJSON by Francisco Correoso (kikocorreoso/cliwoc_vis): Ricardo García-Herrera (2007), CLIWOC Database 2.1, original IMMA release, PANGAEA, https://doi.org/10.1594/PANGAEA.743343 (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). The conversions used here may have separate terms. Today's ship traffic index derives from the World Bank and IMF Global Shipping Traffic Density (CC BY 4.0).

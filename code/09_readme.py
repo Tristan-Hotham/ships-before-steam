@@ -89,7 +89,7 @@ Licence of this study's outputs: text, figures and derived data CC BY 4.0; code 
 
 - CLIWOC: García-Herrera, R., Können, G.P., Wheeler, D.A., Prieto, M.R., Jones, P.D. and Koek, F.B. (2005) CLIWOC: a climatological database for the world's oceans 1750 to 1854. Climatic Change 73, 1 to 12. Database version 2.1, released by the Universidad Complutense de Madrid (UCM) and the Royal Netherlands Meteorological Institute (KNMI), with the University of Sunderland, the University of East Anglia, INCIHUSA (Argentina) and the National Maritime Museum.
 - GeoJSON of CLIWOC voyages: Francisco Correoso, cliwoc_vis, https://github.com/kikocorreoso/cliwoc_vis (derived from the CLIWOC21 GeoPackage at https://stvno.github.io/page/cliwoc/).
-- **Check terms:** I could not verify a licence for CLIWOC. It is openly published research data, credited here in full; the derived positions in `data/` are shared for research reuse with that credit. Before redistributing or reusing the logbook positions, please check the terms of the original CLIWOC releases (UCM and KNMI) and of the cliwoc_vis repository.
+- Ricardo García-Herrera (2007), CLIWOC Database 2.1, original IMMA release, PANGAEA, https://doi.org/10.1594/PANGAEA.743343 (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). The conversions used here may have separate terms.
 - NCEP/NCAR Reanalysis 1 long-term monthly means, NOAA Physical Sciences Laboratory (Kalnay et al. 1996, Bulletin of the American Meteorological Society 77, 437 to 471). Public domain.
 - World Bank, Global Shipping Traffic Density (https://datacatalog.worldbank.org/search/dataset/0037580), IMF and World Bank from AIS data 2015 to 2021 (Cerdeiro et al. 2020, IMF Working Paper 20/57). CC BY 4.0. Used only summed over 2° squares.
 - Wikipedia, 'Age of Sail' and 'Trade winds' (CC BY-SA 4.0), for background only.
@@ -127,9 +127,7 @@ Text, figures and derived data (data/, release/, reddit/, header.png)
 
 Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/.
 Credit: Tristan Hotham (2026), Ships before steam. The logbook positions and winds derive from CLIWOC v2.1
-(Garcia-Herrera et al. 2005; UCM and KNMI) via the GeoJSON by Francisco Correoso (kikocorreoso/cliwoc_vis): openly published
-research data for which no formal licence was found. Please credit CLIWOC and check its original terms before reusing the
-positions. Today's ship traffic index derives from the World Bank and IMF Global Shipping Traffic Density (CC BY 4.0).
+(Garcia-Herrera et al. 2005; UCM and KNMI) via the GeoJSON by Francisco Correoso (kikocorreoso/cliwoc_vis): Ricardo García-Herrera (2007), CLIWOC Database 2.1, original IMMA release, PANGAEA, https://doi.org/10.1594/PANGAEA.743343 (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). The conversions used here may have separate terms. Today's ship traffic index derives from the World Bank and IMF Global Shipping Traffic Density (CC BY 4.0).
 """
 open(os.path.join(ROOT, "LICENSE"), "w", encoding="utf-8").write(lic)
 print("README.md", len(readme), "chars; LICENSE written")
