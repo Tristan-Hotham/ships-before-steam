@@ -1,5 +1,7 @@
 # Ships before steam
 
+> **Reuse.** The original CLIWOC 2.1 IMMA release is CC BY 3.0. This map uses converted voyage tracks. The study licence excludes those conversions. Check the conversion rights before redistributing tracks. [Source terms](LICENCES.md)
+
 Real ships' logbooks from 1750 to 1850, drawn as voyage lines: the trade-wind highways of the age of sail. 6,524 passages and 259,522 daily positions from 1,973 British, Dutch, Spanish and French logbook records in the CLIWOC database (1662 to 1855), with the great sailing routes, voyage times, the busiest routes by nation, the winds the officers wrote down compared with a modern climatology, and an honest account of what the sample leaves out.
 
 Interactive page: https://maps.tristanhotham.com/ships-before-steam/
