@@ -15,9 +15,9 @@ WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEM
 COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
 ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-Text, figures and derived data (data/, release/, reddit/, header.png)
+Original contributions only. Third-party source data and conversions are excluded.
 
-Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/.
+ Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0), https://creativecommons.org/licenses/by/4.0/.
 Credit: Tristan Hotham (2026), Ships before steam. The logbook positions and winds derive from CLIWOC v2.1
 (Garcia-Herrera et al. 2005; UCM and KNMI) via the GeoJSON by Francisco Correoso (kikocorreoso/cliwoc_vis): Ricardo García-Herrera (2007), CLIWOC Database 2.1, original IMMA release, PANGAEA, https://doi.org/10.1594/PANGAEA.743343 (CC BY 3.0, https://creativecommons.org/licenses/by/3.0/). The conversions used here may have separate terms. Today's ship traffic index derives from the World Bank and IMF Global Shipping Traffic Density (CC BY 4.0).
 
@@ -25,3 +25,5 @@ Source exclusions
 
 The original CLIWOC 2.1 IMMA release is CC BY 3.0. This map uses converted voyage tracks. The study licence excludes those conversions. Check the conversion rights before redistributing tracks.
 See LICENCES.md for the component terms and links.
+
+I matched all 259,522 positions on 6,524 passages to the same logbook and passage date range in the DANS archive (https://doi.org/10.17026/dans-2bx-dutg). This comparison covers coordinates only. See LICENCES.md for the wind checks and conversion limits.

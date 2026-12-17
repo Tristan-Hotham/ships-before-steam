@@ -86,7 +86,7 @@ python3 code/12_qa.py          # screenshots and text checks
 
 ## Sources and licences
 
-Licence of this study's outputs: text, figures and derived data CC BY 4.0; code MIT.
+Licence of this study's outputs: CC BY 4.0 covers my original contributions only. Third-party data and conversions retain their own terms. Code is MIT licensed.
 
 - CLIWOC: García-Herrera, R., Können, G.P., Wheeler, D.A., Prieto, M.R., Jones, P.D. and Koek, F.B. (2005) CLIWOC: a climatological database for the world's oceans 1750 to 1854. Climatic Change 73, 1 to 12. Database version 2.1, released by the Universidad Complutense de Madrid (UCM) and the Royal Netherlands Meteorological Institute (KNMI), with the University of Sunderland, the University of East Anglia, INCIHUSA (Argentina) and the National Maritime Museum.
 - GeoJSON of CLIWOC voyages: Francisco Correoso, cliwoc_vis, https://github.com/kikocorreoso/cliwoc_vis (derived from the CLIWOC21 GeoPackage at https://stvno.github.io/page/cliwoc/).
@@ -103,3 +103,5 @@ Hotham, T. (2026) Ships before steam: the trade-wind highways of the age of sail
 Dr Tristan Hotham, Independent researcher. ORCID 0000-0003-4931-9349.
 
 I wrote the text, with drafting and editing assistance from Claude (Anthropic), which also helped prepare the analysis code. I reviewed and checked all text and results.
+
+I matched all 259,522 positions on 6,524 passages to the same logbook and passage date range in the [DANS archive](https://doi.org/10.17026/dans-2bx-dutg). This comparison covers coordinates only. See LICENCES.md for the wind checks and conversion limits.
