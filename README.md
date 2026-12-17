@@ -1,6 +1,8 @@
 # Ships before steam
 
-> **Reuse.** The original CLIWOC 2.1 IMMA release is CC BY 3.0. This map uses converted voyage tracks. The study licence excludes those conversions. Check the conversion rights before redistributing tracks. [Source terms](LICENCES.md)
+> **Shipping data.** The historical ship tracks and wind cells on this map have been reproduced from the DANS CLIWOC 2.1 archive (CC0 1.0). The original paper and earlier deposits used the credited conversions. Their terms remain separate. [How to reproduce the map](https://github.com/Tristan-Hotham/ships-before-steam/blob/main/REBUILD.md).
+
+> **Reuse.** The original CLIWOC 2.1 IMMA release is CC BY 3.0. The original edition used converted voyage tracks. The study licence excludes those conversions. Check the conversion rights before redistributing tracks. [Source terms](LICENCES.md)
 
 Real ships' logbooks from 1750 to 1850, drawn as voyage lines: the trade-wind highways of the age of sail. 6,524 passages and 259,522 daily positions from 1,973 British, Dutch, Spanish and French logbook records in the CLIWOC database (1662 to 1855), with the great sailing routes, voyage times, the busiest routes by nation, the winds the officers wrote down compared with a modern climatology, and an honest account of what the sample leaves out.
 
@@ -67,7 +69,7 @@ Blog post: https://blog.tristanhotham.com/2026/10/31/ships-before-steam/
 
 ## How to rerun
 
-Needs Python 3 with numpy, scipy, shapely, pyproj, netCDF4, matplotlib, fontTools and Pillow; xelatex and pdfinfo; Playwright with Chromium for the QA step. Raw inputs are read in place (paths in `code/common.py`, overridable with `SBS_CLIWOC`, `SBS_NCEP`, `SBS_AIS`, `SBS_GEO`): `cliwoc1.json` from github.com/kikocorreoso/cliwoc_vis, the NCEP files `uwnd.mon.ltm.nc` and `vwnd.mon.ltm.nc` (sigma 0.995) from NOAA PSL, the World Bank ship density overview `shipdensity_global_ovr_4501x2125_int32le.bin.gz` and Natural Earth land. Intermediate files go to `SBS_WORK` (default `/home/claude/work/ships-before-steam`).
+Needs Python 3 with numpy, scipy, shapely, pyproj, netCDF4, matplotlib, fontTools and Pillow; xelatex and pdfinfo; Playwright with Chromium for the QA step. Raw inputs are read in place (paths in `code/common.py`, overridable with `SBS_CLIWOC`, `SBS_NCEP`, `SBS_AIS`, `SBS_GEO`): CLIWOC21.zip from DANS, the NCEP files `uwnd.mon.ltm.nc` and `vwnd.mon.ltm.nc` (sigma 0.995) from NOAA PSL, the World Bank ship density overview `shipdensity_global_ovr_4501x2125_int32le.bin.gz` and Natural Earth land. Intermediate files go to `SBS_WORK` (default `/home/claude/work/ships-before-steam`).
 
 ```
 python3 code/01_voyages.py     # tracks, cleaning, passages
@@ -104,4 +106,3 @@ Dr Tristan Hotham, Independent researcher. ORCID 0000-0003-4931-9349.
 
 I wrote the text, with drafting and editing assistance from Claude (Anthropic), which also helped prepare the analysis code. I reviewed and checked all text and results.
 
-I matched all 259,522 positions on 6,524 passages to the same logbook and passage date range in the [DANS archive](https://doi.org/10.17026/dans-2bx-dutg). This comparison covers coordinates only. See LICENCES.md for the wind checks and conversion limits.

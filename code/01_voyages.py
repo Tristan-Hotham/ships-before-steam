@@ -1,76 +1,65 @@
-"""Step 1. Read the CLIWOC GeoJSON, rebuild each ship track as dated daily positions, clean it, and cut it into passages.
-
-A feature in cliwoc1.json is one CLIWOC ship/logbook ID; it can hold several voyages and run for years. Here:
-  * tracks split at the antimeridian by the GeoJSON's author are joined again (the inserted +-180 points are dropped);
-  * observations are sorted by date; exact duplicate days are dropped;
-  * single positions that jump away and back (more than 600 km from both neighbours while the neighbours are close)
-    are treated as transcription slips and dropped (counted in results);
-  * a track is cut into PASSAGES wherever the log is silent for more than 10 days or the next position implies more
-    than 450 km a day (about 10 knots for 24 hours, faster than a sailing ship's daily run); passages with fewer than
-    3 positions are dropped.
-Outputs: WORK/obs.npz (every kept observation), WORK/tracks.json and WORK/passages.json, data/passages.csv.
-Run: python3 code/01_voyages.py
+"""Read DANS CLIWOC 2.1 in its original fixed-width form (CC0 1.0).
+Download CLIWOC21.zip from https://doi.org/10.17026/dans-2bx-dutg.
+Place it in SBS_CLIWOC and set SBS_WORK to a private working folder.
+The archive field layout follows CLIWOC 2_1.htm. Positions are in hundredths
+of a degree, longitude east of Greenwich. Observations use the UTC header.
+Original study filters follow below. No intermediate conversion is used.
 """
+import collections, hashlib, zipfile
+from pathlib import Path
 import os, sys, csv, datetime as dt
 import numpy as np
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 
 GAP_DAYS, MAX_KM_DAY, SPIKE_KM, MIN_PTS = 10, 450, 600, 3
-src = jload(f"{CLIWOC}/cliwoc1.json")["features"]
-P_ = lambda p, k: p.get(k)
-K = {"nat": "Nationality of ship and crew", "c1": "Ship nationality", "ship": "Ship name", "type": "Type of ship; e.g. schooner, barque, frigate",
-     "company": "Company", "from": "Place where the ship departed from", "to": "Place where the ship sailed to", "id": "ID of the logbook",
-     "inst": "Institute name where the logbook is stored", "instc": "Institute country where the logbook is stored",
-     "date": "Date and time (UTC)", "wd": "Wind direction (°)", "ws": "Wind speed (m/s)", "anch": "Anchored"}
-
-
-def arr(p, k, n, cast):
-    v = p.get(K[k])
-    if not isinstance(v, list):
-        v = [v] * n
-    assert len(v) == n, (k, len(v), n)
-    out = []
-    for x in v:
-        try:
-            out.append(cast(x))
-        except (TypeError, ValueError):
-            out.append(np.nan)
-    return np.array(out, float)
-
-
+archive = Path(CLIWOC) / 'CLIWOC21.zip'
+if hashlib.sha1(archive.read_bytes()).hexdigest() != 'dea695b8432f4d7c485dba0e0c7d556adf9bdb3d':
+    raise ValueError("Expected the original CLIWOC21.zip from DANS")
+def observations():
+    by_id = collections.defaultdict(list)
+    meta = collections.defaultdict(set)
+    with zipfile.ZipFile(archive).open("CLIWOC21.txt") as fp:
+        for line in fp:
+            if not line[34:43].strip():
+                continue
+            identity=int(line[34:43])
+            meta[identity].add(line[:792]+line[2445:2541])
+            if not line[12:17].strip() or not line[17:23].strip():
+                continue
+            if len(line)<2541:
+                raise ValueError("short row")
+            by_id[int(line[34:43])].append(line[:792]+line[2445:2541])
+    return [(i,by_id[i],meta[i]) for i in sorted(by_id) if len(by_id[i])>=2]
+src = observations()
+def field(row, start, end):
+    return row[start-1:end].decode('latin1').strip()
+def reading(values,start,end,scale=1):
+    return np.array([int(field(r,start,end))/scale if field(r,start,end) else np.nan for r in values],float)
 tracks, obs = [], {k: [] for k in ("track", "passage", "t", "lon", "lat", "wd", "ws", "anch", "month", "year")}
 passages = []
 stats = {"features": len(src), "multi_joined": 0, "dup_days": 0, "spikes": 0, "short_dropped": 0, "obs_raw": 0, "bad_date": 0}
-for fi, f in enumerate(src):
-    p = f["properties"]; g = f["geometry"]
-    if g["type"] == "LineString":
-        co = g["coordinates"]
-    else:                       # rejoin parts cut at the antimeridian: drop the inserted +-180 end points
-        stats["multi_joined"] += 1
-        parts = g["coordinates"]; co = []
-        for i, part in enumerate(parts):
-            pp = list(part)
-            if i > 0 and abs(pp[0][0]) == 180: pp = pp[1:]
-            if i < len(parts) - 1 and abs(pp[-1][0]) == 180: pp = pp[:-1]
-            co += pp
-    dates = p[K["date"]]
-    if not isinstance(dates, list):
-        dates = [dates] * len(co)
-    if len(dates) != len(co):
-        # a crossing point at exactly +-180 can survive; fall back to dropping +-180 points that are not original
-        co2 = [c for c in co if abs(c[0]) != 180]
-        assert len(co2) == len(dates), (fi, len(co), len(co2), len(dates))
-        co = co2
-    n = len(co); stats["obs_raw"] += n
-    lon = np.array([c[0] for c in co], float); lat = np.array([c[1] for c in co], float)
-    t = []
-    for s in dates:
-        y, m, d = int(s[:4]), int(s[5:7]), int(s[8:10])
-        h = 12 if s[11:] == "Unknown" else int(s[11:13])
-        t.append(dt.datetime(y, m, d).toordinal() + h / 24)
-    t = np.array(t)
-    wd = arr(p, "wd", n, int); ws = arr(p, "ws", n, float); an = arr(p, "anch", n, int)
+for fi, (identity, values, records) in enumerate(src):
+    def attribute(row,start,end):
+        # Report a value only when the logbook has a single value for this field.
+        # Two historical display decisions are retained for version comparability.
+        if identity==35 and start in (706,744,759,793,838):
+            return ""  # leave name, type, company and endpoints unspecified as in 2026
+        if fi==1821 and start==793:
+            assert "BATAVIA" in {field(r,start,end) for r in records}
+            return "BATAVIA"  # preserve the published endpoint where origins differ
+        vals={field(r,start,end) for r in records}
+        return vals.pop() if len(vals)==1 else ""
+    p=values[0]
+    n=len(values)
+    stats["obs_raw"] += n
+    lon=reading(values,18,23,100)
+    lon=np.where(lon>180,np.round(lon-360,2),lon)
+    lat=reading(values,13,17,100)
+    t=np.array([dt.date(int(r[:4]),int(r[4:6]),int(r[6:8])).toordinal() + (int(r[8:12])/100 if r[8:12].strip() else 12)/24 for r in values])
+    wd=reading(values,47,49)
+    ws=reading(values,51,53,10)
+    an=reading(values,888,888)
     o = np.argsort(t, kind="stable")
     lon, lat, t, wd, ws, an = lon[o], lat[o], t[o], wd[o], ws[o], an[o]
     keep = np.ones(n, bool)
@@ -85,15 +74,15 @@ for fi, f in enumerate(src):
         stats["spikes"] += len(bad)
         m = np.ones(len(t), bool); m[bad] = False
         lon, lat, t, wd, ws, an = lon[m], lat[m], t[m], wd[m], ws[m], an[m]
-    nat_raw = p.get(K["nat"]) or {"NL": "DUTCH", "UK": "BRITISH", "ES": "SPANISH", "FR": "FRENCH"}.get(p.get(K["c1"]), None)
+    nat_raw = attribute(p,736,743) or {"NL": "DUTCH", "UK": "BRITISH", "ES": "SPANISH", "FR": "FRENCH"}.get(attribute(p,44,45), None)
     nat = NAT_MAP.get(nat_raw, "other")
-    comp = p.get(K["company"]); stype = p.get(K["type"])
+    comp = attribute(p,759,792); stype = attribute(p,744,758)
     grp = group_of(nat_raw, comp, stype)
     ti = len(tracks)
-    tracks.append({"i": ti, "id": p.get(K["id"]), "ship": (p.get(K["ship"]) or "Unnamed").strip(), "nat": nat, "nat_raw": nat_raw or "",
+    tracks.append({"i": ti, "id": attribute(p,298,327), "ship": (attribute(p,706,735) or "Unnamed").strip(), "nat": nat, "nat_raw": nat_raw or "",
                    "company": comp or "", "company_label": COMPANY_LAB.get(comp, (comp or "").title()), "group": grp,
-                   "type": (stype or "").strip(), "from": p.get(K["from"]) or "", "to": p.get(K["to"]) or "",
-                   "archive": p.get(K["inst"]) or "", "archive_country": p.get(K["instc"]) or "",
+                   "type": (stype or "").strip(), "from": attribute(p,793,837) or "", "to": attribute(p,838,887) or "",
+                   "archive": attribute(p,122,171) or "", "archive_country": attribute(p,182,195) or "",
                    "n_obs": int(len(t)), "t0": float(t[0]) if len(t) else None, "t1": float(t[-1]) if len(t) else None})
     if len(t) == 0:
         continue

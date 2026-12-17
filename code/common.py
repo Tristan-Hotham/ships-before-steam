@@ -1,11 +1,7 @@
 """Shared paths and helpers for the ships-before-steam study ("Ships before steam").
 
 Raw inputs (read in place, never copied into the repo):
-  CLIWOC   /home/claude/newdata/raw8/cliwoc/cliwoc1.json: CLIWOC v2.1 logbook observations (Climatological Database for
-           the World's Oceans 1750 to 1850; Garcia-Herrera et al. 2005; releases by UCM and KNMI) as a GeoJSON of ship
-           tracks, one LineString per CLIWOC ship/logbook ID with daily arrays (date, wind direction, wind force in m/s,
-           anchored, rain, fog, ...), built by Francisco Correoso (github.com/kikocorreoso/cliwoc_vis) from the CLIWOC21
-           GeoPackage at stvno.github.io/page/cliwoc/. Also wiki_Age_of_Sail.json and wiki_Trade_winds.json.
+  CLIWOC   CLIWOC21.zip from the DANS archive (10.17026/dans-2bx-dutg), CC0 1.0.
   NCEP     /home/claude/newdata/raw2/wind/uwnd.mon.ltm.nc, vwnd.mon.ltm.nc: NCEP/NCAR Reanalysis 1 long-term monthly mean
            surface (sigma 0.995) winds, 2.5 degree grid (NOAA PSL; Kalnay et al. 1996), used as a modern benchmark.
   AIS      /home/claude/newdata/raw6/shipdensity/shipdensity_global_ovr_4501x2125_int32le.bin.gz: overview (0.08 degree,
@@ -32,7 +28,7 @@ REPO = "https://github.com/Tristan-Hotham/ships-before-steam"
 AI = ("I wrote the text, with drafting and editing assistance from Claude (Anthropic), which also helped "
       "prepare the analysis code. I reviewed and checked all text and results.")
 CREDIT = ("CLIWOC v2.1 (Garcia-Herrera et al. 2005), released by Universidad Complutense de Madrid and KNMI; "
-          "GeoJSON by Francisco Correoso (kikocorreoso/cliwoc_vis)")
+          "DANS archive 10.17026/dans-2bx-dutg, CLIWOC21.zip, CC0 1.0")
 
 # Nations: the four big archives plus everyone else. Colours are used on the page, in figures and in the collage.
 NATIONS = [("british", "British", "#C2272D"),
